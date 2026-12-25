@@ -1,15 +1,10 @@
 import flet as ft
-from flet import Text, Page, TextField, Button, Row, Column, Switch, Image, IconButton
-import asyncio 
-import json
 from pathlib import Path
 import os
-import random
-
-from datetime import datetime, timedelta
+import sys
 from classes.TodoApp import TodoApp as TD
 
-async def main(page: Page) -> None:
+async def main(page: ft.Page) -> None:
     try:
         storage_dir = await ft.StoragePaths().get_external_storage_directory()
         file_path = os.path.join(storage_dir, "tasks.json")
@@ -22,11 +17,16 @@ async def main(page: Page) -> None:
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
     
     page.title ="Quicklauncher"
-    page.window.icon = os.path.abspath("assets/winicon.ico")
+    page.window.icon = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "assets", "winicon.ico")
     
     
     
     app = TD(page,file_path, sett_path)
     
 if __name__ == "__main__":
-    ft.run(main, assets_dir="assets")
+    assets_path = os.path.join(
+    getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))),
+    "assets"
+    )
+
+    ft.run(main, assets_dir=assets_path)

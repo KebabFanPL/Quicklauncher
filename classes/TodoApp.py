@@ -119,7 +119,7 @@ class TodoApp(ft.Column):
                             controls=[
                                 ft.Row(
                                         controls=[ft.Image(
-    src="assets/icon.png",
+    src="icon.png",
     width=100,
     height=100,
 ), Title],
