@@ -6,8 +6,8 @@ Lightweight app launcher for people that have trashed desktops
 - Lightweight
 - Simple to use
 - Light and Dark Mode Support
+- Searching
 ## Cons
-- No searching
 - Can crash easily
 
 
