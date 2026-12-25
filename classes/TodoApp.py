@@ -1,11 +1,9 @@
 import flet as ft
-from flet import Text, Page, TextField, Button, Row, Column, Switch, Image, IconButton
+from flet import Text, TextField, Button, Column, Switch, IconButton
 import asyncio 
 import json
-from pathlib import Path
 import os
-import random
-from datetime import datetime, timedelta
+
 from classes.Task import Task as T
 
 
@@ -51,14 +49,9 @@ class TodoApp(ft.Column):
         
         async def add_task(e):
             if taskinput.value == "":
-                error.visible = True
-                page.update()
-                await asyncio.sleep(4)
-                error.visible = False
-                page.update()
                 return
 
-            newrow = T(taskinput.value, delete_task, save, run_app, None)
+            newrow = T(taskinput.value, delete_task, save, run_app, searchforapps, None)
             task_list.controls.append(newrow)
             save()
             page.update()
@@ -66,27 +59,12 @@ class TodoApp(ft.Column):
             task_list.controls.remove(task)
             save()
             page.update()
-        def filter_tabs(e):
-            index = int(e.data)
-            for row in task_list.controls:
-                checkbox = row.controls[0]
-                if index == 0:
-                    row.visible = True
-                elif  index == 1:
-                    row.visible = not checkbox.value
-                elif index == 2:
-                    row.visible = checkbox.value
-            page.update()
         
         def save(e=None):
             saved_data = []
             
             
             for row in task_list.controls:
-                try:
-                    Label = row.controls[0]
-                except IndexError:
-                    return None
                 saved_data.append({"text": row.label.value, "path": row.path, "iconpath": row.icon_path})
             with open(file_path, "w")  as f:
                 json.dump(saved_data, f, indent=4)
@@ -100,7 +78,7 @@ class TodoApp(ft.Column):
                 
                 data = json.load(f)
                 for item in data:
-                    newrow = T(item["text"],delete_task, save, run_app, item["path"], item["iconpath"] )
+                    newrow = T(item["text"],delete_task, save, run_app, searchforapps, item["path"], item["iconpath"] )
                     
             
                     task_list.controls.append(newrow)
@@ -114,12 +92,18 @@ class TodoApp(ft.Column):
                 await page.push_route('/')
                 logo.content.icon = ft.Icons.SETTINGS
                 logo.content.update()
+        def searchforapps(e):
+            search_text = searchinput.value.lower()
+            for row in task_list.controls:
+                row.visible = search_text in row.label.value.lower()        
+                
         Title = Text("Quicklauncher", size=70)
         switch = Switch(label="Dark/Light Mode", value=False, on_change=lambda e: theme(page))
         logo = ft.Container(content=ft.IconButton(icon=ft.Icons.SETTINGS, icon_color=ft.Colors.PRIMARY, height=40, width=40, on_click=switch_views))
         Add = Button(bgcolor='lightblue', content="+", on_click=add_task)
         taskinput = TextField(hint_text="What do you want to task to be?", width=200)
-        error = Text(value="No empty tasks!", visible=False, color="red")
+        searchinput = TextField(hint_text="What do you want to task to be?", width=200)
+        search = IconButton(icon=ft.Icons.SEARCH_SHARP, bgcolor='lightblue', on_click=lambda e: searchforapps(e))
         page.alignment=ft.MainAxisAlignment.CENTER
         load()
         load_settings()
@@ -142,7 +126,7 @@ class TodoApp(ft.Column):
                                         alignment=ft.MainAxisAlignment.CENTER
                                         ),
                                 ft.Row(
-                                                                controls=[Add, taskinput],
+                                                                controls=[Add, taskinput, searchinput, search],
                                                                 alignment=ft.MainAxisAlignment.CENTER
                                                             ),
                             task_list,

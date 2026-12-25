@@ -1,18 +1,15 @@
 import flet as ft
-from flet import Text, Page, TextField, Button, Row, Column, Switch, Image, IconButton
-import asyncio 
-import json
-from pathlib import Path
-import os
-import random
-from flet_notifications import Notifications
-from datetime import datetime, timedelta
+from flet import Text, Button, Image
+
+
+
+
 from plyer import filechooser
 
 
 
 class Task(ft.Row):
-    def __init__(self, text, delete_task, save_tasks, run, path=None, icon_path=None ):
+    def __init__(self, text, delete_row, save, run, search, path=None, icon_path=None ):
         super().__init__()
         if not path:
             try:
@@ -31,9 +28,10 @@ class Task(ft.Row):
         else:
             self.icon_path = icon_path 
         self.alignment=ft.MainAxisAlignment.CENTER
-        self.task_delete = delete_task
+        self.task_delete = delete_row
         self.run = run
-        self.save_tasks = save_tasks
+        self.searchappps = search
+        self.save_ = save
         self.label = Text(text, size=20)
         self.iconimg = Image(src=self.icon_path,
             width=60,
@@ -46,7 +44,8 @@ class Task(ft.Row):
                         ]
     async def delete_task(self, e):
         await self.task_delete(self)
+        self.save_(self)
     async def app_run(self, e):
         await self.run(self, e)
-    async def myasyncronous(self, e):
-        await self.save_tasks(self)
+    async def searchapps(self, e):
+        await self.searchappps(self, e)
