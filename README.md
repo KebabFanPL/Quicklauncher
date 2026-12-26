@@ -18,7 +18,7 @@ Lightweight app launcher for people that have trashed desktops
 | classes/Task.py | App row creator and handler |
 
 
-### If you have issues, please [Read the Bug Reporting Guide](Issue Reporting.md)
+### If you have issues, please [Read the Bug Reporting Guide](Issue-Reporting.md)
 
 
 ### This project was attempted to not use AI. Certain problems was debugged using it. If you think the project is vibe coded or the code looks suspicious, ignore it please.
