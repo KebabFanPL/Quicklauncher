@@ -4,7 +4,7 @@ Here is the tutorial on how to report bugs correctly
 ## First Step
 If you see a crash or a bug, download the console version and replicate it.
 
-## Secound Step
+## Second Step
 Copy the crash log in the issue, tell what you did.
 
 ## Third step 
