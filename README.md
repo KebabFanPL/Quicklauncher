@@ -7,8 +7,17 @@ Lightweight app launcher for people that have trashed desktops
 - Simple to use
 - Light and Dark Mode Support
 - Searching
-## Cons
-- Can crash easily
+- Saves so you dont lose anything
+## Known Issues
+- Can crash, but rarely
+## Files
+| File | Description |
+|------| ------------|
+| main.py | Initializer, window settings |
+| classes/ToDo.py| Main file for widgets and handling |
+| classes/Task.py | App row creator and handler |
 
 
 ### If you have issues, please open a Issue
+
+### This project was attempted to not use AI. Certain problems was debugged using it. If you think the project is vibe coded or the code looks suspicious, ignore it please.
