@@ -2,7 +2,7 @@ import flet as ft
 from pathlib import Path
 import os
 import sys
-from classes.TodoApp import TodoApp as TD
+from classes.Appmain import TodoApp as TD
 
 async def main(page: ft.Page) -> None:
     try:
