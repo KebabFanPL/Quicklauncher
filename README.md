@@ -6,7 +6,7 @@
 </h1>
  
 <p align="center">
-    Lightweight app launcher for people that have trashed desktops
+    Lightweight app launcher for custom apps and shortcuts and other media all in one
 </p>
  <br>
 <p align="center">
