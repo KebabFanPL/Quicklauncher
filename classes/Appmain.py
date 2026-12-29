@@ -71,7 +71,10 @@ class TodoApp(ft.Column):
             
             
             for row in task_list.controls:
-                saved_data.append({"text": row.label.value, "path": row.path, "iconpath": row.icon_path})
+                try:
+                    saved_data.append({"text": row.label.value, "path": row.path, "iconpath": row.icon_path})
+                except AttributeError:
+                    return None
             with open(file_path, "w")  as f:
                 json.dump(saved_data, f, indent=4)
         async def run_app(task, e):
