@@ -2,15 +2,17 @@
 <h1 align="center">
     <a href="https://wintrchess.com"><img width="175" src="https://raw.githubusercontent.com/KebabFanPL/Quicklauncher/refs/heads/main/assets/icon.png" /></a>
     <br>
-    Quicklaucher
+    Quicklauncher
 </h1>
+ 
 <p align="center">
     Lightweight app launcher for people that have trashed desktops
 </p>
-
+ <br>
 <p align="center">
     ⬇️ <a href="https://github.com/KebabFanPL/Quicklauncher/releases/"><b>Download Here!</b></a>
 </p>
+<br>
 <img width="1000" alt="image" src="https://github.com/KebabFanPL/Quicklauncher/blob/main/Github%20Images/App%20preview.PNG?raw=true" />
 
 
