@@ -24,7 +24,7 @@ class Task(ft.Row):
                 iconpaths = filechooser.open_file(title="Select an icon for your app", filters=[("PNG", "*.png"), ("JPEG", "*.jpeg"), ("JPG", "*.jpg")])
                 self.icon_path = iconpaths[0]
             except IndexError:
-                self.icon_path= "https://img.icons8.com/?size=100&id=11651&format=png&color=000000"
+                self.icon_path= "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB+ElEQVR4nO3aMW4cMRAFUd5UsCPdPzUkOpYgOPO+IqcL6GCzYn1sNmsNwzAMw+vZh96ftdbbupB98H2utd7XZeioe0b5ig66Z5SvfH9cnX37KLcMsm8Z5fRBPn74/XsdzOmD/PphlKP/KacPsm4b5YZBrhrllkGuGeWmQa4Y5bZBjh/lxkGOHuXWQY4d5eZBjhzl9kGOG+UJgxw1ylMGOWaUJw1yxChPGyQ/yhMHSY/y1EGyozx5kOQopw+y/9N9qO++ZpD1z4/x+APr7Bcff2CdPYM8i617cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvAcXiMF7cIEYvMd3gbk1g+zwzSCrdTPIat0wDMMwrFfyF8Q7TUXca9zfAAAAAElFTkSuQmCC"
         else:
             self.icon_path = icon_path 
         self.alignment=ft.MainAxisAlignment.CENTER

